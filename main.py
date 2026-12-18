@@ -1,38 +1,44 @@
-"""Entry for Grandma's Funniest One-Liner.
+"""Grandma's Funniest One-Liner, revised after verification.
 
-First real draft: soup, a matchmaking nudge, and a dumpling
-conspiracy against mother, in one grandma text. Gate: a single
-line, at most 120 characters. Writes /output/entry.txt.
+The joke is rebuilt from three beats grandma would actually text:
+a pot of soup on the stove, a hopeful nudge about that nice
+friend, and a dumpling favour mother must never hear about. The
+gate is one line of at most 120 characters, written to the file
+/output/entry.txt for judging.
 """
 
 import os
 
-MAX_CHARS = 120
-ENTRY = (
-    "I made soup, so come hungry, bring that nice friend, and "
-    "do not tell your mother I gave you the bigger dumplings."
-)
+CHARACTER_LIMIT = 120
+SOUP_BEAT = "I made soup, so come hungry,"
+FRIEND_BEAT = "bring that nice friend, and"
+SECRET_BEAT = "do not tell your mother I gave you the bigger dumplings."
+ENTRY_PARTS = (SOUP_BEAT, FRIEND_BEAT, SECRET_BEAT)
 
 
-def build_entry() -> str:
-    """Return grandma's text, soup first and secrets last."""
-    return ENTRY
+def assemble_grandma_text() -> str:
+    """Join the three beats into the single text grandma sends."""
+    joined = " ".join(ENTRY_PARTS)
+    return joined.strip()
 
 
-def check_entry(entry: str) -> None:
-    """Enforce the gate: one line, at most 120 characters."""
-    assert "\n" not in entry, "entry must be a single line"
-    assert 1 <= len(entry) <= MAX_CHARS, f"entry is {len(entry)} characters"
-    assert "soup" in entry, "entry must lead with soup"
+def validate_grandma_text(text: str) -> None:
+    """Check the one-line gate before anything is written out."""
+    assert text, "grandma would never send an empty text"
+    assert "\n" not in text, "the whole joke fits on one line"
+    assert len(text) <= CHARACTER_LIMIT, f"text is {len(text)} characters"
+    assert text.startswith("I made soup"), "soup opens the message"
+    assert text.endswith("dumplings."), "dumplings close the message"
 
 
 def main() -> None:
-    entry = build_entry().strip()
-    check_entry(entry)
+    grandma_text = assemble_grandma_text()
+    validate_grandma_text(grandma_text)
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(entry)
-    print(f"OK: {len(entry)} chars: {entry}")
+    output_path = "/output/entry.txt"
+    with open(output_path, "w", encoding="utf-8") as handle:
+        handle.write(grandma_text)
+    print(f"OK: {len(grandma_text)} chars: {grandma_text}")
 
 
 if __name__ == "__main__":
